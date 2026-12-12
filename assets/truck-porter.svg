@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" fill="none" role="img" aria-label="Hyundai Porter 1,5 тонны">
+  <defs>
+    <linearGradient id="p-body" x1="150" y1="70" x2="430" y2="210" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2B3D51"/>
+      <stop offset="1" stop-color="#16222E"/>
+    </linearGradient>
+    <linearGradient id="p-glass" x1="150" y1="80" x2="260" y2="150" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9BE4FF"/>
+      <stop offset="1" stop-color="#3A86AD"/>
+    </linearGradient>
+    <linearGradient id="p-tyre" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#2A313A"/>
+      <stop offset="1" stop-color="#090C10"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="265" cy="224" rx="200" ry="13" fill="#000" opacity=".35"/>
+  <path d="M40 224h450" stroke="#FFC53D" stroke-opacity=".2" stroke-width="2" stroke-dasharray="10 14"/>
+  <rect x="64" y="104" width="292" height="86" rx="8" fill="url(#p-body)" stroke="#FFFFFF" stroke-opacity=".08"/>
+  <rect x="76" y="116" width="266" height="60" rx="4" stroke="#FFFFFF" stroke-opacity=".06"/>
+  <path d="M76 146h266" stroke="#FFC53D" stroke-opacity=".5" stroke-width="3" stroke-dasharray="16 12"/>
+  <text x="92" y="139" fill="#FFC53D" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="3">ГРУЗРЕНТ</text>
+  <path d="M356 190V118c0-8 6-14 14-14h56c7 0 13 3 17 9l30 44c4 5 6 12 6 19v14H356z" fill="url(#p-body)" stroke="#FFFFFF" stroke-opacity=".1"/>
+  <path d="M370 118h48c4 0 7 2 9 5l24 35h-81v-40z" fill="url(#p-glass)"/>
+  <path d="M356 166h123" stroke="#FFFFFF" stroke-opacity=".1"/>
+  <rect x="462" y="170" width="17" height="9" rx="3" fill="#FFF3C4"/>
+  <rect x="356" y="190" width="123" height="10" fill="#0C131B"/>
+  <circle cx="154" cy="196" r="30" fill="url(#p-tyre)"/>
+  <circle cx="154" cy="196" r="14" fill="#7C8794"/>
+  <circle cx="154" cy="196" r="5" fill="#27303B"/>
+  <circle cx="414" cy="196" r="30" fill="url(#p-tyre)"/>
+  <circle cx="414" cy="196" r="14" fill="#7C8794"/>
+  <circle cx="414" cy="196" r="5" fill="#27303B"/>
+  <path d="M64 104h292" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="3" stroke-linecap="round"/>
+</svg>

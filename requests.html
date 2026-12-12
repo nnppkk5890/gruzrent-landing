@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Таблица заявок — ГрузРент</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffc53d'/%3E%3Cpath d='M14 22h20v20H14zM38 30h8l6 8v4H38z' fill='%23070b0f'/%3E%3Ccircle cx='24' cy='45' r='5' fill='%23070b0f'/%3E%3Ccircle cx='48' cy='45' r='5' fill='%23070b0f'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070b0f; --surface: #101923; --card: #121c27; --line: rgba(255,255,255,.09);
+      --text: #f4f7fb; --muted: #93a1b2; --muted-2: #6e7c8d; --accent: #ffc53d;
+      --green: #6ee7a8; --font: "Manrope", -apple-system, "Segoe UI", Arial, sans-serif;
+      --display: "Unbounded", "Manrope", -apple-system, "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text); font-family: var(--font);
+      line-height: 1.55; min-height: 100vh;
+      background-image: radial-gradient(800px 420px at 90% -10%, rgba(255,197,61,.1), transparent 62%);
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(calc(100% - 36px), 1180px); margin-inline: auto; padding: 32px 0 60px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand__mark { width: 40px; height: 40px; border-radius: 11px; background: var(--accent); display: grid; place-items: center; color: #0a0e13; }
+    .brand__mark svg { width: 24px; height: 24px; }
+    .brand b { font-family: var(--display); font-size: 17px; display: block; line-height: 1.15; }
+    .brand span { color: var(--muted-2); font-size: 11px; }
+    .back { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; font-weight: 600; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; }
+    .back:hover { color: var(--text); border-color: rgba(255,255,255,.25); }
+    .hero { padding: 38px 0 26px; }
+    .kicker { color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { font-family: var(--display); font-size: clamp(28px, 4vw, 42px); font-weight: 600; letter-spacing: -.02em; line-height: 1.12; margin: 10px 0 12px; }
+    .hero p { color: var(--muted); max-width: 690px; font-size: 14.5px; margin: 0; }
+    .notice { margin-top: 18px; padding: 13px 16px; border: 1px dashed rgba(255,197,61,.3); border-radius: 11px; background: rgba(255,197,61,.06); color: #e7d8ad; font-size: 12.5px; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 28px 0 20px; }
+    .stat { padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(16,25,35,.6); }
+    .stat b { display: block; font-family: var(--display); font-size: 25px; color: var(--accent); font-weight: 600; line-height: 1.15; }
+    .stat span { display: block; color: var(--muted-2); font-size: 11.5px; margin-top: 2px; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 20px 0 14px; }
+    .search { flex: 1 1 240px; position: relative; }
+    .search input { width: 100%; min-height: 46px; padding: 12px 14px 12px 38px; border-radius: 11px; border: 1px solid var(--line); background: rgba(7,11,15,.55); color: var(--text); outline: 0; }
+    .search input:focus { border-color: rgba(255,197,61,.6); box-shadow: 0 0 0 3px rgba(255,197,61,.1); }
+    .search svg { position: absolute; left: 13px; top: 14px; width: 17px; height: 17px; color: var(--muted-2); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 17px; border-radius: 11px; border: 1px solid transparent; background: var(--accent); color: #111; font-weight: 800; font-size: 13px; cursor: pointer; transition: .2s; }
+    .btn:hover { background: #ffd05f; }
+    .btn--ghost { background: transparent; color: var(--text); border-color: var(--line); }
+    .btn--ghost:hover { border-color: rgba(255,255,255,.28); background: rgba(255,255,255,.04); }
+    .btn--danger { background: transparent; color: #ffb3b3; border-color: rgba(255,93,93,.3); }
+    .btn--danger:hover { background: rgba(255,93,93,.08); }
+    .btn svg { width: 16px; height: 16px; }
+    .table-card { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: rgba(16,25,35,.55); }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 900px; }
+    th { text-align: left; padding: 13px 16px; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-2); background: rgba(7,11,15,.5); border-bottom: 1px solid var(--line); white-space: nowrap; }
+    td { padding: 15px 16px; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 13px; vertical-align: top; }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: rgba(255,255,255,.025); }
+    .id { font-family: var(--display); font-size: 12px; color: var(--accent); white-space: nowrap; }
+    .who b { display: block; font-size: 13.5px; }
+    .who span { display: block; color: var(--muted); font-size: 12px; }
+    .pill { display: inline-block; padding: 4px 9px; border-radius: 999px; background: rgba(110,231,168,.1); color: var(--green); font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+    .comment { color: var(--muted); max-width: 290px; }
+    .date { color: var(--muted-2); white-space: nowrap; font-size: 12px; }
+    .empty { display: none; padding: 60px 20px; text-align: center; }
+    .empty.is-visible { display: block; }
+    .empty__icon { width: 62px; height: 62px; margin: 0 auto 16px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,197,61,.1); color: var(--accent); }
+    .empty__icon svg { width: 28px; height: 28px; }
+    .empty h2 { font-family: var(--display); font-size: 20px; margin: 0 0 8px; }
+    .empty p { color: var(--muted); font-size: 13.5px; max-width: 440px; margin: 0 auto 18px; }
+    .footer-note { color: var(--muted-2); font-size: 11.5px; margin-top: 16px; }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); padding: 11px 18px; border-radius: 10px; background: #1b2a38; border: 1px solid var(--line); color: var(--text); font-size: 13px; opacity: 0; pointer-events: none; transition: .25s; z-index: 20; }
+    .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+    @media (max-width: 760px) {
+      .stats { grid-template-columns: 1fr 1fr; }
+      .topbar { flex-direction: column; align-items: flex-start; }
+      .toolbar { align-items: stretch; }
+      .search { flex-basis: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="index.html">
+        <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none"><path d="M2 7h11v9H2zM13 10h4l4 4v2h-8z" fill="currentColor"/><circle cx="6" cy="18" r="2" fill="currentColor"/><circle cx="17.5" cy="18" r="2" fill="currentColor"/></svg></span>
+        <span><b>ГрузРент</b><span>аренда грузового транспорта</span></span>
+      </a>
+      <a class="back" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        Вернуться на сайт
+      </a>
+    </div>
+
+    <div class="hero">
+      <span class="kicker">Демо-таблица · для проверки формы</span>
+      <h1>Заявки с лендинга</h1>
+      <p>Сюда попадают заявки, отправленные через форму на первом экране и в блоке «Забронировать машину». В демо-режиме данные хранятся в localStorage браузера на этом устройстве.</p>
+      <div class="notice">Это демонстрационная страница для портфолио. В реальном проекте заявки приходят в Яндекс Формы или Google Таблицу через Apps Script — см. README.md и Code.js.</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="totalCount">0</b><span>всего заявок</span></div>
+      <div class="stat"><b id="todayCount">0</b><span>за сегодня</span></div>
+      <div class="stat"><b id="lastTime">—</b><span>последняя заявка</span></div>
+      <div class="stat"><b>15 мин</b><span>целевое время ответа</span></div>
+    </div>
+
+    <div class="toolbar">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input type="search" id="searchInput" placeholder="Поиск по имени, телефону, машине или комментарию">
+      </label>
+      <button class="btn btn--ghost" type="button" id="exportBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+        Экспорт CSV
+      </button>
+      <button class="btn btn--danger" type="button" id="clearBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14"/></svg>
+        Очистить
+      </button>
+    </div>
+
+    <div class="table-card">
+      <div class="table-scroll">
+        <table id="requestsTable">
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Дата</th>
+              <th>Клиент</th>
+              <th>Автомобиль</th>
+              <th>Комментарий</th>
+              <th>Статус</th>
+            </tr>
+          </thead>
+          <tbody id="requestsBody"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="emptyState">
+        <div class="empty__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></div>
+        <h2>Пока нет заявок</h2>
+        <p>Откройте лендинг, заполните форму и отправьте тестовую заявку. После этого строка появится здесь автоматически.</p>
+        <a class="btn" href="index.html#booking">Перейти к форме</a>
+      </div>
+    </div>
+    <p class="footer-note">Ключ хранилища: <code>gruzrent_requests</code> · данные не отправляются на сервер · страница закрыта от индексации.</p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const KEY = "gruzrent_requests";
+    const COLUMNS = ["id", "createdAt", "name", "phone", "email", "truck", "comment"];
+    const labels = { id: "№", createdAt: "Дата", name: "Имя", phone: "Телефон", email: "Email", truck: "Автомобиль", comment: "Комментарий" };
+    let requests = [];
+    let query = "";
+
+    const body = document.getElementById("requestsBody");
+    const emptyState = document.getElementById("emptyState");
+    const totalCount = document.getElementById("totalCount");
+    const todayCount = document.getElementById("todayCount");
+    const lastTime = document.getElementById("lastTime");
+    const searchInput = document.getElementById("searchInput");
+    const toast = document.getElementById("toast");
+
+    function read() {
+      try {
+        requests = JSON.parse(localStorage.getItem(KEY) || "[]");
+        if (!Array.isArray(requests)) requests = [];
+      } catch (error) {
+        requests = [];
+      }
+    }
+
+    function fmtDate(value) {
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return "—";
+      return date.toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+    }
+
+    function render() {
+      const search = query.trim().toLowerCase();
+      const list = requests.filter(item =>
+        !search || [item.id, item.name, item.phone, item.email, item.truck, item.comment].join(" ").toLowerCase().includes(search)
+      );
+
+      body.innerHTML = list.map(item => `
+        <tr>
+          <td><span class="id">${escapeHtml(item.id || "—")}</span></td>
+          <td><span class="date">${escapeHtml(fmtDate(item.createdAt))}</span></td>
+          <td>
+            <div class="who">
+              <b>${escapeHtml(item.name || "Без имени")}</b>
+              <span>${escapeHtml(item.phone || "—")}</span>
+              ${item.email ? `<span>${escapeHtml(item.email)}</span>` : ""}
+            </div>
+          </td>
+          <td>${escapeHtml(item.truck || "Подберём под задачу")}</td>
+          <td><div class="comment">${escapeHtml(item.comment || "—")}</div></td>
+          <td><span class="pill">Новая</span></td>
+        </tr>
+      `).join("");
+
+      const visible = list.length > 0;
+      emptyState.classList.toggle("is-visible", !visible);
+      document.getElementById("requestsTable").style.display = visible ? "table" : "none";
+
+      totalCount.textContent = String(requests.length);
+      const today = new Date().toDateString();
+      todayCount.textContent = String(requests.filter(item => new Date(item.createdAt).toDateString() === today).length);
+      lastTime.textContent = requests[0] ? new Date(requests[0].createdAt).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }) : "—";
+    }
+
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add("is-visible");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("is-visible"), 2200);
+    }
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      if (!requests.length) {
+        showToast("Нет заявок для экспорта");
+        return;
+      }
+      const rows = [COLUMNS.map(column => labels[column])].concat(requests.map(item => COLUMNS.map(column => item[column] ?? "")));
+      const csv = rows.map(row => row.map(value => `"${String(value).replace(/"/g, '""')}"`).join(";")).join("\r\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "gruzrent-requests.csv";
+      link.click();
+      URL.revokeObjectURL(link.href);
+      showToast("CSV выгружен");
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      if (!requests.length) {
+        showToast("Таблица уже пуста");
+        return;
+      }
+      if (confirm("Удалить все заявки из локального хранилища? Это действие нельзя отменить.")) {
+        localStorage.removeItem(KEY);
+        read();
+        render();
+        showToast("Заявки удалены");
+      }
+    });
+
+    searchInput.addEventListener("input", () => {
+      query = searchInput.value;
+      render();
+    });
+
+    read();
+    render();
+    window.addEventListener("storage", event => {
+      if (event.key === KEY) {
+        read();
+        render();
+      }
+    });
+  </script>
+</body>
+</html>

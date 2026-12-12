@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ГрузРент — аренда грузовых автомобилей в Москве и области</title>
+  <meta name="description" content="Аренда газелей и грузовиков от 1,5 до 20 тонн: тент, изотерм, борт, гидроборт. С водителем или без. Подача от 30 минут, договор и закрывающие документы в день выгрузки.">
+  <meta property="og:title" content="ГрузРент — машина под груз за 15 минут">
+  <meta property="og:description" content="Газели и грузовики от 1,5 до 20 тонн. Фиксируем модель, кузов и время подачи в договоре. Бронь без предоплаты.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#070b0f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffc53d'/%3E%3Cpath d='M14 22h20v20H14zM38 30h8l6 8v4H38z' fill='%23070b0f'/%3E%3Ccircle cx='24' cy='45' r='5' fill='%23070b0f'/%3E%3Ccircle cx='48' cy='45' r='5' fill='%23070b0f'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070b0f;
+      --bg-2: #0b1118;
+      --surface: #101923;
+      --surface-2: #14202c;
+      --card: #121c27;
+      --line: rgba(255, 255, 255, .09);
+      --line-strong: rgba(255, 255, 255, .16);
+      --text: #f4f7fb;
+      --muted: #93a1b2;
+      --muted-2: #6e7c8d;
+      --accent: #ffc53d;
+      --accent-2: #ff8a3d;
+      --accent-soft: rgba(255, 197, 61, .12);
+      --green: #6ee7a8;
+      --radius: 18px;
+      --radius-lg: 28px;
+      --max: 1220px;
+      --font: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      --display: "Unbounded", "Manrope", -apple-system, "Segoe UI", Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(900px 520px at 82% -8%, rgba(255, 197, 61, .13), transparent 60%),
+        radial-gradient(720px 500px at 4% 22%, rgba(56, 132, 255, .08), transparent 60%);
+      z-index: 0;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    ::selection { background: var(--accent); color: #101010; }
+
+    .container { width: min(calc(100% - 40px), var(--max)); margin-inline: auto; position: relative; z-index: 1; }
+    .section { padding: 96px 0; position: relative; }
+    .section--tight { padding: 72px 0; }
+    .section-head { max-width: 780px; margin-bottom: 42px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--accent); font-size: 12px; font-weight: 800;
+      letter-spacing: .16em; text-transform: uppercase; margin-bottom: 18px;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--accent); }
+    h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.12; letter-spacing: -.02em; margin: 0; }
+    h1 { font-size: clamp(38px, 5.1vw, 68px); }
+    h2 { font-size: clamp(28px, 3.4vw, 44px); }
+    h3 { font-size: 20px; line-height: 1.3; }
+    p { margin: 0; }
+    .lead { color: var(--muted); font-size: clamp(16px, 1.4vw, 18.5px); max-width: 650px; }
+    .accent { color: var(--accent); }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 54px; padding: 0 26px; border-radius: 14px;
+      border: 1px solid transparent; background: var(--accent); color: #101010;
+      font-weight: 800; font-size: 15px; letter-spacing: .01em;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+      box-shadow: 0 10px 30px rgba(255, 197, 61, .18);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(255, 197, 61, .28); background: #ffd05f; }
+    .btn:active { transform: translateY(0); }
+    .btn:focus-visible { outline: 3px solid rgba(255, 197, 61, .45); outline-offset: 3px; }
+    .btn--ghost {
+      background: transparent; color: var(--text); border-color: var(--line-strong); box-shadow: none;
+    }
+    .btn--ghost:hover { background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .3); box-shadow: none; }
+    .btn--wide { width: 100%; }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+
+    .header {
+      position: fixed; inset: 0 0 auto; z-index: 50;
+      border-bottom: 1px solid transparent;
+      transition: background .25s ease, border-color .25s ease, backdrop-filter .25s ease;
+    }
+    .header.is-scrolled {
+      background: rgba(7, 11, 15, .82);
+      border-bottom-color: var(--line);
+      backdrop-filter: blur(16px);
+    }
+    .header__inner { display: flex; align-items: center; gap: 26px; min-height: 78px; }
+    .logo { display: flex; align-items: center; gap: 11px; flex: none; }
+    .logo__mark {
+      width: 42px; height: 42px; border-radius: 12px; background: var(--accent);
+      display: grid; place-items: center; color: #0a0e13; flex: none;
+    }
+    .logo__mark svg { width: 26px; height: 26px; }
+    .logo__name { font-family: var(--display); font-weight: 700; font-size: 18px; line-height: 1.1; letter-spacing: -.01em; }
+    .logo__sub { color: var(--muted-2); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; }
+    .nav { display: flex; align-items: center; gap: 24px; margin-left: auto; }
+    .nav a { color: var(--muted); font-size: 14px; font-weight: 600; transition: color .2s; }
+    .nav a:hover { color: var(--text); }
+    .header__phone { display: flex; flex-direction: column; line-height: 1.25; margin-left: 8px; }
+    .header__phone span:first-child { font-weight: 800; font-size: 15px; }
+    .header__phone span:last-child { color: var(--muted-2); font-size: 11px; }
+    .header .btn { min-height: 46px; padding: 0 20px; font-size: 14px; }
+    .burger { display: none; width: 46px; height: 46px; border: 1px solid var(--line-strong); background: transparent; border-radius: 12px; place-items: center; }
+    .burger span { display: block; width: 20px; height: 2px; background: var(--text); margin: 4px 0; transition: .25s; }
+    .mobile-nav { display: none; }
+
+    .hero { padding: 150px 0 54px; position: relative; overflow: clip; }
+    .hero__grid { display: grid; grid-template-columns: 1.04fr .96fr; gap: 42px; align-items: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 9px; padding: 8px 14px;
+      border: 1px solid rgba(255, 197, 61, .28); border-radius: 999px;
+      background: rgba(255, 197, 61, .08); color: var(--accent);
+      font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .badge svg { width: 14px; height: 14px; }
+    .hero h1 span { color: var(--accent); position: relative; white-space: nowrap; }
+    .hero h1 span::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: .06em; height: .09em;
+      background: linear-gradient(90deg, var(--accent), transparent); border-radius: 99px; opacity: .5;
+    }
+    .hero .lead { margin-top: 24px; }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .hero__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 42px; padding-top: 26px; border-top: 1px solid var(--line); }
+    .stat b { display: block; font-family: var(--display); font-size: 24px; font-weight: 600; letter-spacing: -.02em; }
+    .stat span { display: block; color: var(--muted-2); font-size: 12.5px; margin-top: 3px; }
+
+    .hero__visual { position: relative; min-height: 460px; display: grid; place-items: center; }
+    .hero__glow {
+      position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 197, 61, .2), transparent 65%);
+      filter: blur(18px);
+    }
+    .hero__truck { position: relative; width: 118%; max-width: 780px; margin-left: -6%; filter: drop-shadow(0 30px 44px rgba(0, 0, 0, .55)); animation: float 7s ease-in-out infinite; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .hero__card {
+      position: absolute; display: flex; align-items: center; gap: 12px;
+      padding: 13px 16px; border: 1px solid var(--line-strong); border-radius: 14px;
+      background: rgba(12, 19, 27, .86); backdrop-filter: blur(14px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, .4); font-size: 13px; font-weight: 700;
+    }
+    .hero__card .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 5px rgba(110, 231, 168, .13); flex: none; }
+    .hero__card small { display: block; color: var(--muted-2); font-size: 11px; font-weight: 600; }
+    .hero__card--top { top: 8%; right: 0; }
+    .hero__card--price { bottom: 14%; left: -2%; }
+    .hero__card--price b { font-family: var(--display); color: var(--accent); font-size: 18px; font-weight: 600; }
+    .hero__card--route { bottom: 2%; right: 8%; }
+    .route { display: flex; align-items: center; gap: 7px; color: var(--muted); font-weight: 600; font-size: 12px; }
+    .route i { width: 24px; height: 1px; background: var(--line-strong); }
+
+    .trust { border-block: 1px solid var(--line); background: rgba(16, 25, 35, .45); }
+    .trust__grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .trust__item { display: flex; align-items: center; gap: 12px; padding: 22px 24px; font-size: 13px; font-weight: 700; color: #dbe4ee; border-left: 1px solid var(--line); }
+    .trust__item:first-child { border-left: 0; padding-left: 0; }
+    .trust__item svg { width: 21px; height: 21px; color: var(--accent); flex: none; }
+
+    .pains { background: linear-gradient(180deg, transparent, rgba(16, 25, 35, .34) 45%, transparent); }
+    .pains__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .pain {
+      position: relative; padding: 26px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: linear-gradient(160deg, rgba(20, 32, 44, .85), rgba(12, 19, 27, .7)); overflow: hidden;
+    }
+    .pain::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: linear-gradient(var(--accent), var(--accent-2)); opacity: .65; }
+    .pain__num { color: var(--muted-2); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .pain h3 { margin: 10px 0 10px; }
+    .pain p { color: var(--muted); font-size: 14.5px; }
+    .pain__solution { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--line-strong); display: flex; gap: 10px; color: #dbe4ee; font-size: 13.5px; line-height: 1.5; }
+    .pain__solution svg { width: 18px; height: 18px; color: var(--green); flex: none; margin-top: 2px; }
+
+    .benefits__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .benefit { display: flex; gap: 16px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(16, 25, 35, .55); transition: border-color .2s, transform .2s; }
+    .benefit:hover { border-color: rgba(255, 197, 61, .34); transform: translateY(-2px); }
+    .benefit__icon { width: 46px; height: 46px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; flex: none; }
+    .benefit__icon svg { width: 22px; height: 22px; }
+    .benefit h3 { font-family: var(--font); font-size: 16px; font-weight: 800; margin-bottom: 5px; letter-spacing: 0; }
+    .benefit p { color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+
+    .fleet__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter { border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 999px; padding: 9px 16px; font-size: 13px; font-weight: 700; transition: .2s; }
+    .filter:hover { color: var(--text); border-color: var(--line-strong); }
+    .filter.is-active { background: var(--accent); color: #111; border-color: var(--accent); }
+    .fleet__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .truck-card {
+      display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius);
+      background: linear-gradient(170deg, var(--card), #0c141c); overflow: hidden;
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .truck-card:hover { transform: translateY(-4px); border-color: rgba(255, 197, 61, .35); box-shadow: 0 22px 44px rgba(0, 0, 0, .36); }
+    .truck-card[hidden] { display: none; }
+    .truck-card__media { position: relative; padding: 20px 14px 6px; background: radial-gradient(70% 90% at 50% 100%, rgba(255, 197, 61, .09), transparent 70%); }
+    .truck-card__media img { width: 100%; height: 138px; object-fit: contain; }
+    .truck-card__badge { position: absolute; top: 14px; left: 14px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 999px; background: rgba(110, 231, 168, .1); color: var(--green); font-size: 10.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+    .truck-card__badge i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .truck-card__body { padding: 8px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+    .truck-card__body h3 { font-size: 18px; }
+    .truck-card__type { color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; margin-top: 3px; }
+    .specs { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 7px; }
+    .specs li { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 12.5px; border-bottom: 1px dashed rgba(255, 255, 255, .07); padding-bottom: 7px; }
+    .specs b { color: #e8eef5; font-weight: 700; text-align: right; }
+    .truck-card__price { display: flex; align-items: baseline; gap: 6px; margin-top: auto; }
+    .truck-card__price b { font-family: var(--display); color: var(--accent); font-size: 23px; font-weight: 600; letter-spacing: -.02em; }
+    .truck-card__price span { color: var(--muted-2); font-size: 12px; }
+    .truck-card .btn { margin-top: 14px; min-height: 45px; font-size: 13.5px; padding: 0 14px; }
+
+    .calc { display: grid; grid-template-columns: .9fr 1.1fr; gap: 34px; align-items: stretch; padding: 36px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: linear-gradient(145deg, #121c27, #0b131b); }
+    .calc__left h2 { font-size: clamp(26px, 2.7vw, 36px); margin-bottom: 14px; }
+    .calc__left p { color: var(--muted); font-size: 14.5px; }
+    .calc__note { margin-top: 22px; padding: 14px 16px; border: 1px dashed var(--line-strong); border-radius: 12px; color: var(--muted); font-size: 12.5px; }
+    .calc__form { display: grid; gap: 16px; align-content: start; }
+    .field { display: grid; gap: 7px; }
+    .field label { color: #c8d3df; font-size: 12.5px; font-weight: 700; }
+    .field label .req { color: var(--accent); }
+    .input, .select, .textarea {
+      width: 100%; border: 1px solid var(--line-strong); background: rgba(7, 11, 15, .55);
+      border-radius: 12px; padding: 13px 14px; min-height: 48px; color: var(--text);
+      transition: border-color .2s, box-shadow .2s; appearance: none;
+    }
+    .textarea { min-height: 88px; resize: vertical; }
+    .input::placeholder, .textarea::placeholder { color: #5e6b7a; }
+    .input:focus, .select:focus, .textarea:focus { outline: 0; border-color: rgba(255, 197, 61, .65); box-shadow: 0 0 0 3px rgba(255, 197, 61, .12); }
+    .select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' fill='none'%3E%3Cpath d='m1 1 6 6 6-6' stroke='%2393a1b2' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 38px; }
+    .range-row { display: flex; align-items: center; gap: 14px; }
+    .range { flex: 1; accent-color: var(--accent); }
+    .range-out { min-width: 84px; text-align: center; padding: 7px 10px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 13px; }
+    .switch { display: flex; align-items: center; gap: 11px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: rgba(7, 11, 15, .35); cursor: pointer; font-size: 13px; font-weight: 600; }
+    .switch input { width: 18px; height: 18px; accent-color: var(--accent); }
+    .calc__result { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 16px 18px; border-radius: 12px; background: linear-gradient(90deg, rgba(255, 197, 61, .12), rgba(255, 138, 61, .06)); border: 1px solid rgba(255, 197, 61, .2); }
+    .calc__result small { color: var(--muted); font-size: 11.5px; display: block; }
+    .calc__result b { font-family: var(--display); color: var(--accent); font-size: clamp(22px, 2.5vw, 30px); font-weight: 600; letter-spacing: -.02em; }
+    .calc__result span { color: var(--muted); font-size: 11.5px; }
+    .calc__hint { color: var(--muted-2); font-size: 11.5px; }
+
+    .steps__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: step; }
+    .step { position: relative; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(16, 25, 35, .5); }
+    .step__num { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--accent); color: #101010; font-family: var(--display); font-weight: 700; font-size: 17px; margin-bottom: 18px; }
+    .step h3 { font-family: var(--font); font-size: 16px; font-weight: 800; letter-spacing: 0; margin-bottom: 7px; }
+    .step p { color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+    .step:not(:last-child)::after { content: "→"; position: absolute; top: 42px; right: -13px; color: var(--muted-2); font-size: 18px; z-index: 2; }
+
+    .conditions__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .cond { padding: 30px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(16, 25, 35, .55); }
+    .cond h3 { margin-bottom: 6px; font-size: 21px; }
+    .cond > p { color: var(--muted); font-size: 13.5px; margin-bottom: 18px; }
+    .cond ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+    .cond li { display: flex; gap: 10px; color: #d8e1eb; font-size: 14px; }
+    .cond li svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--green); }
+    .cond--dark li svg { color: var(--accent); }
+
+    .reviews__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .review { padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(16, 25, 35, .55); }
+    .review__demo { display: inline-block; padding: 4px 9px; border-radius: 6px; background: rgba(255, 197, 61, .1); color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 16px; }
+    .review p { color: #d8e1eb; font-size: 14.5px; line-height: 1.65; }
+    .review__author { display: flex; align-items: center; gap: 11px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .review__avatar { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); color: var(--accent); font-weight: 800; font-size: 13px; }
+    .review__author b { display: block; font-size: 13.5px; }
+    .review__author span { display: block; color: var(--muted-2); font-size: 11.5px; }
+
+    .faq__grid { display: grid; grid-template-columns: .72fr 1.28fr; gap: 42px; align-items: start; }
+    .faq__list { display: grid; gap: 10px; }
+    .faq-item { border: 1px solid var(--line); border-radius: 14px; background: rgba(16, 25, 35, .5); overflow: hidden; }
+    .faq-item__q { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 18px; text-align: left; padding: 19px 20px; border: 0; background: transparent; font-weight: 700; font-size: 15px; }
+    .faq-item__q svg { width: 18px; height: 18px; color: var(--accent); flex: none; transition: transform .25s; }
+    .faq-item.is-open .faq-item__q svg { transform: rotate(45deg); }
+    .faq-item__a { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
+    .faq-item__a p { padding: 0 20px 20px; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .faq-item.is-open .faq-item__a { max-height: 620px; }
+
+    .booking { background: linear-gradient(180deg, transparent, rgba(16, 25, 35, .5)); }
+    .booking__grid { display: grid; grid-template-columns: .92fr 1.08fr; gap: 38px; align-items: start; }
+    .booking__contacts { display: grid; gap: 16px; margin-top: 30px; }
+    .contact-row { display: flex; gap: 14px; align-items: flex-start; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: rgba(16, 25, 35, .55); }
+    .contact-row svg { width: 20px; height: 20px; color: var(--accent); flex: none; margin-top: 2px; }
+    .contact-row b { display: block; font-size: 14.5px; }
+    .contact-row span { display: block; color: var(--muted); font-size: 12.5px; }
+    .form-card { padding: 30px; border: 1px solid var(--line-strong); border-radius: var(--radius-lg); background: linear-gradient(160deg, #15212d, #0b131b); box-shadow: 0 30px 70px rgba(0, 0, 0, .35); }
+    .form-card__head { margin-bottom: 22px; }
+    .form-card__head h3 { font-size: 23px; margin-bottom: 6px; }
+    .form-card__head p { color: var(--muted); font-size: 13px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-grid .field--full { grid-column: 1 / -1; }
+    .check { display: flex; gap: 10px; align-items: flex-start; color: var(--muted); font-size: 12px; line-height: 1.5; cursor: pointer; }
+    .check input { width: 18px; height: 18px; accent-color: var(--accent); flex: none; margin-top: 1px; }
+    .check a { color: #dbe4ee; text-decoration: underline; text-underline-offset: 2px; }
+    .check.has-error { color: #ffb3b3; }
+    .check.has-error input { outline: 2px solid rgba(255, 93, 93, .55); outline-offset: 2px; }
+    .form-status { display: none; padding: 13px 15px; border-radius: 10px; font-size: 13px; font-weight: 600; }
+    .form-status.is-error { display: block; background: rgba(255, 93, 93, .1); border: 1px solid rgba(255, 93, 93, .3); color: #ffb3b3; }
+    .form-status.is-success { display: block; background: rgba(110, 231, 168, .1); border: 1px solid rgba(110, 231, 168, .3); color: #a9f3c7; }
+    .form-success { display: none; text-align: center; padding: 18px 6px 6px; }
+    .form-success.is-visible { display: block; }
+    .form-success__icon { width: 62px; height: 62px; border-radius: 50%; margin: 0 auto 16px; display: grid; place-items: center; background: rgba(110, 231, 168, .12); color: var(--green); }
+    .form-success__icon svg { width: 30px; height: 30px; }
+    .form-success h3 { margin-bottom: 8px; }
+    .form-success p { color: var(--muted); font-size: 13.5px; }
+    .form-success .btn { margin-top: 18px; }
+    .field-error { color: #ff9c9c; font-size: 11px; display: none; }
+    .field.has-error .input, .field.has-error .select { border-color: rgba(255, 93, 93, .6); }
+    .field.has-error .field-error { display: block; }
+
+    .footer { border-top: 1px solid var(--line); padding: 48px 0 26px; background: #060a0e; }
+    .footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 32px; }
+    .footer p, .footer a { color: var(--muted); font-size: 13px; }
+    .footer a:hover { color: var(--accent); }
+    .footer h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted-2); margin: 0 0 14px; }
+    .footer__links { display: grid; gap: 8px; }
+    .footer__bottom { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 18px; color: var(--muted-2); font-size: 11.5px; }
+    .footer .logo { margin-bottom: 14px; }
+
+    .mobile-bar { display: none; position: fixed; inset: auto 0 0; z-index: 45; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(7, 11, 15, .94); border-top: 1px solid var(--line); backdrop-filter: blur(12px); gap: 10px; }
+    .mobile-bar .btn { flex: 1; min-height: 48px; font-size: 13px; }
+
+    .modal { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; padding: 20px; }
+    .modal.is-open { display: grid; }
+    .modal__backdrop { position: absolute; inset: 0; background: rgba(3, 6, 9, .72); backdrop-filter: blur(6px); }
+    .modal__dialog { position: relative; width: min(720px, 100%); max-height: 84vh; overflow: auto; padding: 28px; border: 1px solid var(--line-strong); border-radius: 20px; background: #0d151e; }
+    .modal__close { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--muted); font-size: 20px; display: grid; place-items: center; }
+    .modal__close:hover { color: var(--text); border-color: var(--line-strong); }
+    .modal h3 { margin-bottom: 12px; }
+    .modal p { color: var(--muted); font-size: 13.5px; margin-bottom: 10px; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    @media (max-width: 1080px) {
+      .nav { gap: 16px; }
+      .header__phone { display: none; }
+      .hero__grid { gap: 24px; }
+      .footer__grid { grid-template-columns: 1.4fr 1fr 1fr; }
+      .footer__grid > div:last-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 940px) {
+      .nav { display: none; }
+      .header .btn { display: none; }
+      .burger { display: grid; margin-left: auto; }
+      .mobile-nav { display: none; position: fixed; inset: 78px 0 auto; z-index: 49; padding: 18px 20px 24px; background: rgba(7, 11, 15, .98); border-bottom: 1px solid var(--line); }
+      .mobile-nav.is-open { display: grid; gap: 4px; }
+      .mobile-nav a { padding: 13px 8px; border-bottom: 1px solid var(--line); font-weight: 700; color: #dbe4ee; }
+      .mobile-nav .btn { margin-top: 14px; }
+      .hero { padding-top: 124px; }
+      .hero__grid { grid-template-columns: 1fr; }
+      .hero__visual { min-height: 380px; order: 2; }
+      .hero__truck { width: 104%; margin-left: 0; }
+      .trust__grid { grid-template-columns: 1fr 1fr; }
+      .trust__item:nth-child(3) { border-left: 0; padding-left: 0; }
+      .trust__item:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .pains__grid, .benefits__grid, .reviews__grid { grid-template-columns: 1fr 1fr; }
+      .fleet__grid { grid-template-columns: 1fr 1fr; }
+      .calc, .booking__grid, .faq__grid { grid-template-columns: 1fr; }
+      .steps__grid { grid-template-columns: 1fr 1fr; }
+      .step:nth-child(2)::after { display: none; }
+      .conditions__grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .section { padding: 72px 0; }
+      .container { width: min(calc(100% - 28px), var(--max)); }
+      .header__inner { gap: 12px; }
+      .burger { flex: none; }
+      .logo__sub { display: none; }
+      .logo__name { font-size: 16px; }
+      .hero { padding: 112px 0 42px; }
+      .hero h1 span { white-space: normal; }
+      .hero__visual { min-height: 320px; }
+      .hero__stats { gap: 10px; }
+      .stat b { font-size: 20px; }
+      .hero__card--top { top: 2%; right: 0; }
+      .hero__card--price { bottom: 8%; left: 0; }
+      .hero__card--route { display: none; }
+      .pains__grid, .benefits__grid, .reviews__grid, .steps__grid, .fleet__grid, .form-grid { grid-template-columns: 1fr; }
+      .step::after { display: none; }
+      .fleet__head { flex-direction: column; align-items: flex-start; }
+      .trust__item { padding: 16px 12px; font-size: 12px; }
+      .calc { padding: 22px; }
+      .form-card { padding: 22px; }
+      .footer__grid { grid-template-columns: 1fr 1fr; }
+      .footer__bottom { flex-direction: column; }
+      .modal__dialog { padding: 22px; }
+      .mobile-bar { display: flex; }
+      body { padding-bottom: 72px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a class="logo" href="#top" aria-label="ГрузРент — на главную">
+        <span class="logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M2 7h11v9H2zM13 10h4l4 4v2h-8z" fill="currentColor"/><circle cx="6" cy="18" r="2" fill="currentColor"/><circle cx="17.5" cy="18" r="2" fill="currentColor"/></svg>
+        </span>
+        <span>
+          <span class="logo__name">ГрузРент</span>
+          <span class="logo__sub">аренда грузового транспорта</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#fleet">Автопарк</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#conditions">Условия</a>
+        <a href="#how">Как работает</a>
+        <a href="#faq">FAQ</a>
+        <a href="#booking">Контакты</a>
+      </nav>
+      <a class="header__phone" href="tel:+74951202424">
+        <span>+7 (495) 120-24-24</span>
+        <span>круглосуточно, без выходных</span>
+      </a>
+      <a class="btn" href="#booking">Рассчитать аренду</a>
+      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Мобильная навигация">
+      <a href="#fleet">Автопарк</a>
+      <a href="#calculator">Калькулятор</a>
+      <a href="#conditions">Условия</a>
+      <a href="#how">Как работает</a>
+      <a href="#faq">FAQ</a>
+      <a href="#booking">Контакты</a>
+      <a class="btn" href="#booking">Рассчитать аренду</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero__grid">
+          <div class="hero__copy">
+            <span class="badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              Свой автопарк · Москва и область
+            </span>
+            <h1>Машина под груз — <span>подача от 30 минут</span></h1>
+            <p class="lead">Газели и грузовики от 1,5 до 20 тонн: тент, изотерм, борт, гидроборт. С водителем или без. В договоре фиксируем модель, габариты кузова и время подачи — приедет именно та машина, которую вы забронировали.</p>
+            <div class="hero__actions">
+              <a class="btn" href="#booking">
+                Забронировать авто
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="btn btn--ghost" href="#fleet">Смотреть автопарк</a>
+            </div>
+            <div class="hero__stats">
+              <div class="stat"><b>24</b><span>машины в своём парке</span></div>
+              <div class="stat"><b>15 мин</b><span>на расчёт стоимости</span></div>
+              <div class="stat"><b>0 ₽</b><span>предоплата за бронь</span></div>
+            </div>
+          </div>
+          <div class="hero__visual">
+            <div class="hero__glow" aria-hidden="true"></div>
+            <img class="hero__truck" src="assets/hero-truck.svg" alt="Полуприцеп ГрузРент с тентованным кузовом" width="920" height="540">
+            <div class="hero__card hero__card--top">
+              <span class="dot" aria-hidden="true"></span>
+              <span>Свободно сегодня<small>12 машин под разные задачи</small></span>
+            </div>
+            <div class="hero__card hero__card--price">
+              <span><small>Аренда от</small><b>2 400 ₽</b> <span class="muted small">/ сутки</span></span>
+            </div>
+            <div class="hero__card hero__card--route">
+              <span class="route"><span>Москва</span><i></i><span>область</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust">
+      <div class="container trust__grid">
+        <div class="trust__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+          Только свои машины, без посредников
+        </div>
+        <div class="trust__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
+          Договор и закрывающие в день выгрузки
+        </div>
+        <div class="trust__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 1 1 2.3 5.7"/><path d="M4 17v-5h5"/></svg>
+          Замена машины при поломке за наш счёт
+        </div>
+        <div class="trust__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Диспетчер на связи 24/7
+        </div>
+      </div>
+    </div>
+
+    <section class="section pains" id="pains">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">01 · Знакомые ситуации</span>
+          <h2>Когда машина нужна завтра, а перевозчик пропал</h2>
+          <p class="lead">Три сценария, из-за которых срываются рейсы. Мы построили работу так, чтобы каждый из них был закрыт заранее.</p>
+        </div>
+        <div class="pains__grid">
+          <article class="pain reveal">
+            <span class="pain__num">Боль 01</span>
+            <h3>«Заявку приняли — и тишина»</h3>
+            <p>Обещали перезвонить, рейс срывается, груз стоит на складе, а машины всё нет.</p>
+            <div class="pain__solution">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>
+              <span>Расчёт за 15 минут в рабочее время и бронь без предоплаты — свободную машину закрепляем сразу за вами.</span>
+            </div>
+          </article>
+          <article class="pain reveal">
+            <span class="pain__num">Боль 02</span>
+            <h3>«Приехала не та машина»</h3>
+            <p>Заказывали 5 тонн с гидробортом — приехала 3-тонная газель без подъёмника, погрузка встала.</p>
+            <div class="pain__solution">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>
+              <span>Модель, тип кузова, габариты и время подачи прописаны в договоре. Не та машина — меняем за свой счёт.</span>
+            </div>
+          </article>
+          <article class="pain reveal">
+            <span class="pain__num">Боль 03</span>
+            <h3>«Документы идут неделю»</h3>
+            <p>Рейс закрыт, а счёт и УПД бухгалтерия получает через неделю — отчётность не сходится.</p>
+            <div class="pain__solution">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>
+              <span>Договор, счёт и закрывающие — в день выгрузки. Работаем по ЭДО, для юрлиц доступна отсрочка.</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="benefits">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">02 · Почему ГрузРент</span>
+          <h2>Шесть причин не искать машину по объявлениям</h2>
+        </div>
+        <div class="benefits__grid">
+          <article class="benefit reveal">
+            <span class="benefit__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>
+            <div><h3>Свой автопарк</h3><p>24 машины в наличии. Не зависим от подрядчиков и не добавляем наценку посредника.</p></div>
+          </article>
+          <article class="benefit reveal">
+            <span class="benefit__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div><h3>Подача от 30 минут</h3><p>По Москве — в течение 30–60 минут. По области — в день заказа, время фиксируем заранее.</p></div>
+          </article>
+          <article class="benefit reveal">
+            <span class="benefit__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h6M9 16h6M9 8h2"/></svg></span>
+            <div><h3>Всё в договоре</h3><p>Модель, габариты кузова, тоннаж и время подачи. Никаких «примерно» и «как получится».</p></div>
+          </article>
+          <article class="benefit reveal">
+            <span class="benefit__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 1 1 2.3 5.7"/><path d="M4 17v-5h5"/></svg></span>
+            <div><h3>Замена при поломке</h3><p>Если машина вышла из строя — подадим другую за свой счёт, рейс не сорвётся.</p></div>
+          </article>
+          <article class="benefit reveal">
+            <span class="benefit__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></span>
+            <div><h3>Документы в день выгрузки</h3><p>Договор, счёт, УПД. ЭДО и отсрочка для юрлиц — обсуждаем индивидуально.</p></div>
+          </article>
+          <article class="benefit reveal">
+            <span class="benefit__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div><h3>Работаем 24/7</h3><p>Диспетчер на связи круглосуточно. Водители с опытом от 5 лет и знанием Москвы.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fleet">
+      <div class="container">
+        <div class="fleet__head reveal">
+          <div class="section-head" style="margin-bottom:0">
+            <span class="eyebrow">03 · Автопарк</span>
+            <h2>Выберите машину под задачу</h2>
+            <p class="lead" style="margin-top:14px">От компактной газели для переезда до 20-тонника с гидробортом. Цены — за сутки, без скрытых доплат за подачу по Москве.</p>
+          </div>
+          <div class="filters" role="tablist" aria-label="Фильтр автопарка">
+            <button class="filter is-active" type="button" data-filter="all" role="tab" aria-selected="true">Все</button>
+            <button class="filter" type="button" data-filter="light" role="tab" aria-selected="false">До 3 т</button>
+            <button class="filter" type="button" data-filter="medium" role="tab" aria-selected="false">5–10 т</button>
+            <button class="filter" type="button" data-filter="heavy" role="tab" aria-selected="false">20 т</button>
+            <button class="filter" type="button" data-filter="fridge" role="tab" aria-selected="false">Изотерм</button>
+          </div>
+        </div>
+        <div class="fleet__grid">
+          <article class="truck-card reveal" data-cat="light">
+            <div class="truck-card__media">
+              <span class="truck-card__badge"><i></i>Свободно 6</span>
+              <img src="assets/truck-porter.svg" alt="Hyundai Porter 1,5 тонны" loading="lazy" width="520" height="260">
+            </div>
+            <div class="truck-card__body">
+              <h3>Hyundai Porter</h3>
+              <div class="truck-card__type">Городская газель · 1,5 т</div>
+              <ul class="specs">
+                <li>Грузоподъёмность <b>1,5 т</b></li>
+                <li>Объём кузова <b>9 м³</b></li>
+                <li>Тип кузова <b>Тент</b></li>
+                <li>Водитель <b>По запросу</b></li>
+              </ul>
+              <div class="truck-card__price"><b>2 400 ₽</b><span>/ сутки</span></div>
+              <button class="btn btn--ghost" type="button" data-book="Hyundai Porter 1,5 т">Забронировать</button>
+            </div>
+          </article>
+          <article class="truck-card reveal" data-cat="light">
+            <div class="truck-card__media">
+              <span class="truck-card__badge"><i></i>Свободно 5</span>
+              <img src="assets/truck-gazelle.svg" alt="Газель 3 тонны с тентом" loading="lazy" width="520" height="260">
+            </div>
+            <div class="truck-card__body">
+              <h3>Газель Next</h3>
+              <div class="truck-card__type">Тент · 3 т</div>
+              <ul class="specs">
+                <li>Грузоподъёмность <b>3 т</b></li>
+                <li>Объём кузова <b>16 м³</b></li>
+                <li>Тип кузова <b>Тент</b></li>
+                <li>Водитель <b>По запросу</b></li>
+              </ul>
+              <div class="truck-card__price"><b>2 900 ₽</b><span>/ сутки</span></div>
+              <button class="btn btn--ghost" type="button" data-book="Газель Next 3 т">Забронировать</button>
+            </div>
+          </article>
+          <article class="truck-card reveal" data-cat="medium fridge">
+            <div class="truck-card__media">
+              <span class="truck-card__badge"><i></i>Свободно 4</span>
+              <img src="assets/truck-isotherm.svg" alt="Изотермический грузовик 5 тонн" loading="lazy" width="520" height="260">
+            </div>
+            <div class="truck-card__body">
+              <h3>Isuzu Isotherm</h3>
+              <div class="truck-card__type">Изотерм · 5 т</div>
+              <ul class="specs">
+                <li>Грузоподъёмность <b>5 т</b></li>
+                <li>Объём кузова <b>24 м³</b></li>
+                <li>Температура <b>+2…+8 °C</b></li>
+                <li>Водитель <b>По запросу</b></li>
+              </ul>
+              <div class="truck-card__price"><b>4 200 ₽</b><span>/ сутки</span></div>
+              <button class="btn btn--ghost" type="button" data-book="Isuzu Isotherm 5 т">Забронировать</button>
+            </div>
+          </article>
+          <article class="truck-card reveal" data-cat="heavy">
+            <div class="truck-card__media">
+              <span class="truck-card__badge"><i></i>Свободно 3</span>
+              <img src="assets/truck-kamaz.svg" alt="КАМАЗ 20 тонн с гидробортом" loading="lazy" width="520" height="260">
+            </div>
+            <div class="truck-card__body">
+              <h3>КАМАЗ 5320</h3>
+              <div class="truck-card__type">Борт · гидроборт · 20 т</div>
+              <ul class="specs">
+                <li>Грузоподъёмность <b>20 т</b></li>
+                <li>Объём кузова <b>82 м³</b></li>
+                <li>Тип кузова <b>Борт / гидроборт</b></li>
+                <li>Водитель <b>По запросу</b></li>
+              </ul>
+              <div class="truck-card__price"><b>9 800 ₽</b><span>/ сутки</span></div>
+              <button class="btn btn--ghost" type="button" data-book="КАМАЗ 5320 20 т">Забронировать</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="calculator">
+      <div class="container">
+        <div class="calc reveal">
+          <div class="calc__left">
+            <span class="eyebrow">04 · Быстрый расчёт</span>
+            <h2>Посчитайте аренду за 10 секунд</h2>
+            <p>Выберите машину и срок — покажем ориентировочную стоимость. Точную цену диспетчер подтвердит после уточнения маршрута и времени подачи.</p>
+            <div class="calc__note">В стоимость входит аренда машины, ОСАГО и техосмотр. Топливо, платные дороги и грузчики оплачиваются отдельно.</div>
+          </div>
+          <div class="calc__form">
+            <div class="field">
+              <label for="calcTruck">Автомобиль</label>
+              <select class="select" id="calcTruck">
+                <option value="2400|Hyundai Porter 1,5 т">Hyundai Porter 1,5 т — 2 400 ₽/сутки</option>
+                <option value="2900|Газель Next 3 т" selected>Газель Next 3 т — 2 900 ₽/сутки</option>
+                <option value="4200|Isuzu Isotherm 5 т">Isuzu Isotherm 5 т — 4 200 ₽/сутки</option>
+                <option value="9800|КАМАЗ 5320 20 т">КАМАЗ 5320 20 т — 9 800 ₽/сутки</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="calcDays">Срок аренды</label>
+              <div class="range-row">
+                <input class="range" type="range" id="calcDays" min="1" max="30" value="1" step="1">
+                <output class="range-out" id="calcDaysOut" for="calcDays">1 сутки</output>
+              </div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="calcDriver">
+              <span>Нужен водитель <span class="muted">(+9 000 ₽ / смена)</span></span>
+            </label>
+            <div class="calc__result">
+              <div>
+                <small>Ориентировочная стоимость</small>
+                <b id="calcTotal">2 900 ₽</b>
+                <span id="calcBreakdown">1 сутки · без водителя</span>
+              </div>
+              <span class="small muted">без предоплаты</span>
+            </div>
+            <p class="calc__hint" id="calcHint">При аренде от 7 суток — скидка 10%.</p>
+            <button class="btn btn--wide" type="button" id="calcSubmit">Отправить расчёт менеджеру</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">05 · Как это работает</span>
+          <h2>Четыре шага от заявки до подачи</h2>
+          <p class="lead">Без долгих согласований: вы называете груз и дату, мы подбираем машину и фиксируем условия в договоре.</p>
+        </div>
+        <div class="steps__grid">
+          <article class="step reveal">
+            <div class="step__num">01</div>
+            <h3>Заявка</h3>
+            <p>Оставьте телефон, укажите характер груза, вес и дату. Или позвоните — диспетчер задаст несколько вопросов.</p>
+          </article>
+          <article class="step reveal">
+            <div class="step__num">02</div>
+            <h3>Расчёт</h3>
+            <p>За 15 минут в рабочее время подберём машину, назовём цену и подтвердим свободное время подачи.</p>
+          </article>
+          <article class="step reveal">
+            <div class="step__num">03</div>
+            <h3>Договор</h3>
+            <p>Фиксируем модель, кузов, тоннаж и время подачи. Бронь без предоплаты, для юрлиц — счёт и ЭДО.</p>
+          </article>
+          <article class="step reveal">
+            <div class="step__num">04</div>
+            <h3>Подача</h3>
+            <p>Машина приезжает на погрузку. После выгрузки отдаём закрывающие документы — в тот же день.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="conditions">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">06 · Условия аренды</span>
+          <h2>Что входит в стоимость, а что обсуждаем отдельно</h2>
+        </div>
+        <div class="conditions__grid">
+          <article class="cond reveal">
+            <h3>Включено в аренду</h3>
+            <p>Базовый тариф за сутки по Москве и ближнему Подмосковью.</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>Технически исправная машина и чистый кузов</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>ОСАГО, техосмотр и допуск водителя</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>Подача по Москве в согласованное время</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>Замена машины при поломке за наш счёт</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>Консультация диспетчера 24/7</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>Договор, счёт и закрывающие документы</li>
+            </ul>
+          </article>
+          <article class="cond cond--dark reveal">
+            <h3>Оплачивается отдельно</h3>
+            <p>Считаем прозрачно и фиксируем в смете до начала рейса.</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Топливо и платные дороги</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Водитель — от 1 200 ₽/час, минимум 3 часа</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Грузчики и такелажные работы</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Межгород — по километражу и времени</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Ночная подача и ожидание сверх нормы</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Залог для физлиц — возвратный, по договору</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">07 · Отзывы</span>
+          <h2>Что говорят клиенты</h2>
+          <p class="lead">Реальные отзывы появятся после первых рейсов. Ниже — места под них: тексты не придуманы, чтобы не выдавать демо-контент за настоящий.</p>
+        </div>
+        <div class="reviews__grid">
+          <article class="review reveal">
+            <span class="review__demo">Демо-отзыв · заменить</span>
+            <p>«Здесь будет отзыв клиента: какая задача была, какую машину подобрали и что получилось по срокам».</p>
+            <div class="review__author"><span class="review__avatar">01</span><span><b>Имя клиента</b><span>должность, компания</span></span></div>
+          </article>
+          <article class="review reveal">
+            <span class="review__demo">Демо-отзыв · заменить</span>
+            <p>«Место под реальный отзыв: важен конкретный результат — рейс вовремя, документы без задержек, замена машины».</p>
+            <div class="review__author"><span class="review__avatar">02</span><span><b>Имя клиента</b><span>должность, компания</span></span></div>
+          </article>
+          <article class="review reveal">
+            <span class="review__demo">Демо-отзыв · заменить</span>
+            <p>«Сюда добавим отзыв после согласования с клиентом. Пока не выдумываем ни имена, ни компании, ни цифры».</p>
+            <div class="review__author"><span class="review__avatar">03</span><span><b>Имя клиента</b><span>должность, компания</span></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="faq">
+      <div class="container">
+        <div class="faq__grid">
+          <div class="section-head reveal" style="margin-bottom:0">
+            <span class="eyebrow">08 · FAQ</span>
+            <h2>Частые вопросы</h2>
+            <p class="lead" style="margin-top:14px">Не нашли ответ? Позвоните — диспетчер на связи круглосуточно.</p>
+            <a class="btn btn--ghost" href="tel:+74951202424" style="margin-top:20px">+7 (495) 120-24-24</a>
+          </div>
+          <div class="faq__list reveal">
+            <article class="faq-item is-open">
+              <button class="faq-item__q" type="button" aria-expanded="true">Можно ли арендовать машину без водителя?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+              <div class="faq-item__a"><p>Да. Машину можно взять без водителя, если у вас есть подходящая категория прав и вы готовы заключить договор. Для физлиц предусмотрен возвратный залог. С водителем — тариф от 1 200 ₽/час, минимум 3 часа.</p></div>
+            </article>
+            <article class="faq-item">
+              <button class="faq-item__q" type="button" aria-expanded="false">Что нужно, чтобы забронировать машину?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+              <div class="faq-item__a"><p>Назовите дату, время подачи, характер груза, вес и адреса. Для юрлиц понадобятся реквизиты для договора и счёта. Бронь без предоплаты, оплата — по счёту или после согласования.</p></div>
+            </article>
+            <article class="faq-item">
+              <button class="faq-item__q" type="button" aria-expanded="false">Как быстро вы подадите машину?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+              <div class="faq-item__a"><p>По Москве — от 30 минут при наличии свободной машины. По области — в день заказа. Точное время подачи фиксируем в договоре, чтобы не было сюрпризов.</p></div>
+            </article>
+            <article class="faq-item">
+              <button class="faq-item__q" type="button" aria-expanded="false">Что если машина сломается в рейсе?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+              <div class="faq-item__a"><p>Подадим другую машину за свой счёт. Если поломка произошла по нашей вине, время простоя не оплачивается. Диспетчер на связи 24/7, чтобы оперативно решить вопрос.</p></div>
+            </article>
+            <article class="faq-item">
+              <button class="faq-item__q" type="button" aria-expanded="false">Работаете с юрлицами и по ЭДО?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+              <div class="faq-item__a"><p>Да. Заключаем договор с ООО и ИП, выставляем счёт, отправляем УПД. Работаем по ЭДО, для постоянных клиентов обсуждаем отсрочку платежа.</p></div>
+            </article>
+            <article class="faq-item">
+              <button class="faq-item__q" type="button" aria-expanded="false">Есть ли скидки при долгой аренде?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+              <div class="faq-item__a"><p>Да, при аренде от 7 суток действует скидка 10%. Для регулярных перевозок и крупных объёмов готовим индивидуальные условия — обсудите с менеджером.</p></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section booking" id="booking">
+      <div class="container">
+        <div class="booking__grid">
+          <div class="reveal">
+            <span class="eyebrow">09 · Заявка</span>
+            <h2>Оставьте заявку — перезвоним за 15 минут</h2>
+            <p class="lead" style="margin-top:14px">Уточним груз, подберём машину и назовём точную стоимость. Без предоплаты и навязчивых звонков.</p>
+            <div class="booking__contacts">
+              <a class="contact-row" href="tel:+74951202424">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 4c0-1 1-1 3-1z"/></svg>
+                <span><b>+7 (495) 120-24-24</b><span>круглосуточно, без выходных</span></span>
+              </a>
+              <a class="contact-row" href="mailto:zakaz@gruzrent.example">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg>
+                <span><b>zakaz@gruzrent.example</b><span>ответим в течение рабочего дня</span></span>
+              </a>
+              <div class="contact-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                <span><b>Москва, ул. Складская, 12, стр. 3</b><span>автопарк и офис · приём заявок 24/7</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="form-card reveal" id="formCard">
+            <div class="form-card__head">
+              <h3>Забронировать машину</h3>
+              <p>Заполните форму — диспетчер свяжется с вами в течение 15 минут.</p>
+            </div>
+            <form id="bookingForm" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="name">Имя <span class="req">*</span></label>
+                  <input class="input" id="name" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name" required>
+                  <span class="field-error">Укажите имя</span>
+                </div>
+                <div class="field">
+                  <label for="phone">Телефон <span class="req">*</span></label>
+                  <input class="input" id="phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" required>
+                  <span class="field-error">Введите 11 цифр номера</span>
+                </div>
+                <div class="field">
+                  <label for="email">Email</label>
+                  <input class="input" id="email" name="email" type="email" placeholder="для счёта или договора" autocomplete="email">
+                  <span class="field-error">Проверьте адрес</span>
+                </div>
+                <div class="field">
+                  <label for="truck">Автомобиль</label>
+                  <select class="select" id="truck" name="truck">
+                    <option value="">Подберём под задачу</option>
+                    <option>Hyundai Porter 1,5 т</option>
+                    <option>Газель Next 3 т</option>
+                    <option>Isuzu Isotherm 5 т</option>
+                    <option>КАМАЗ 5320 20 т</option>
+                    <option>Нужен другой вариант</option>
+                  </select>
+                </div>
+                <div class="field field--full">
+                  <label for="comment">Что везём и когда</label>
+                  <textarea class="textarea" id="comment" name="comment" placeholder="Например: 2 паллеты, 1,2 т, забрать завтра в 9:00 с ул. Правды"></textarea>
+                </div>
+                <label class="check field--full">
+                  <input type="checkbox" id="consent" name="consent" required>
+                  <span>Согласен на обработку персональных данных и принимаю <a href="#privacy" data-open-privacy>политику конфиденциальности</a> <span class="req">*</span></span>
+                </label>
+                <div class="form-status field--full" id="formStatus" role="status" aria-live="polite"></div>
+                <button class="btn btn--wide field--full" type="submit" id="submitBtn">Отправить заявку</button>
+              </div>
+              <p class="small muted" style="margin-top:12px">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных. Демо-форма для портфолио: заявка сохраняется локально в браузере.</p>
+            </form>
+            <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+              <div class="form-success__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg></div>
+              <h3>Заявка отправлена</h3>
+              <p id="successText">Мы получили ваши данные. Диспетчер перезвонит в течение 15 минут.</p>
+              <a class="btn btn--ghost" href="requests.html" target="_blank" rel="noopener">Посмотреть заявку в таблице</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a class="logo" href="#top" aria-label="ГрузРент — на главную">
+            <span class="logo__mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M2 7h11v9H2zM13 10h4l4 4v2h-8z" fill="currentColor"/><circle cx="6" cy="18" r="2" fill="currentColor"/><circle cx="17.5" cy="18" r="2" fill="currentColor"/></svg>
+            </span>
+            <span><span class="logo__name">ГрузРент</span><span class="logo__sub">аренда грузового транспорта</span></span>
+          </a>
+          <p>Газели и грузовики от 1,5 до 20 тонн. Москва и область. Подача от 30 минут, работаем 24/7.</p>
+        </div>
+        <div>
+          <h4>Разделы</h4>
+          <div class="footer__links">
+            <a href="#fleet">Автопарк</a>
+            <a href="#calculator">Калькулятор</a>
+            <a href="#conditions">Условия аренды</a>
+            <a href="#how">Как работает</a>
+          </div>
+        </div>
+        <div>
+          <h4>Клиентам</h4>
+          <div class="footer__links">
+            <a href="#faq">Вопросы и ответы</a>
+            <a href="#booking">Оставить заявку</a>
+            <a href="requests.html" target="_blank" rel="noopener">Таблица заявок</a>
+            <a href="#privacy" data-open-privacy>Политика конфиденциальности</a>
+          </div>
+        </div>
+        <div>
+          <h4>Контакты</h4>
+          <div class="footer__links">
+            <a href="tel:+74951202424">+7 (495) 120-24-24</a>
+            <a href="mailto:zakaz@gruzrent.example">zakaz@gruzrent.example</a>
+            <span>Москва, ул. Складская, 12, стр. 3</span>
+            <span>Круглосуточно, без выходных</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span id="year">2026</span> ГрузРент. Демо-лендинг для портфолио: название, контакты и цены — заглушки.</span>
+        <span>Сделано в OpenCode · кейс по заказу FL.ru</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a class="btn btn--ghost" href="tel:+74951202424">Позвонить</a>
+    <a class="btn" href="#booking">Оставить заявку</a>
+  </div>
+
+  <div class="modal" id="privacyModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__dialog">
+      <button class="modal__close" type="button" aria-label="Закрыть" data-close-modal>×</button>
+      <h3 id="privacyTitle">Политика конфиденциальности</h3>
+      <p>Это демонстрационный лендинг для портфолио. Форма сохраняет имя, телефон, email, выбранный автомобиль и комментарий только в локальном хранилище вашего браузера (localStorage) на этом устройстве.</p>
+      <p>Данные не передаются на сервер, не используются для рассылок и не публикуются. Очистить их можно на странице <a href="requests.html" style="color:var(--accent);text-decoration:underline">«Таблица заявок»</a> кнопкой «Очистить».</p>
+      <p>Для реального проекта перед публикацией нужно заменить этот текст на политику обработки персональных данных клиента в соответствии с 152-ФЗ, указать оператора, цели и сроки обработки, а также подключить защищённый приём заявок (Яндекс Формы или Apps Script).</p>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      // Вставьте URL веб-приложения Apps Script, чтобы заявки уходили в Google Таблицу.
+      // Пока пусто — форма работает в демо-режиме и сохраняет заявки в localStorage.
+      formEndpoint: "",
+      demoMode: true,
+      storageKey: "gruzrent_requests"
+    };
+
+    const $ = (selector, scope = document) => scope.querySelector(selector);
+    const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+
+    // Header + mobile menu
+    const header = $("#header");
+    const burger = $(".burger");
+    const mobileNav = $("#mobileNav");
+    const setHeader = () => header.classList.toggle("is-scrolled", window.scrollY > 12);
+    setHeader();
+    window.addEventListener("scroll", setHeader, { passive: true });
+
+    burger.addEventListener("click", () => {
+      const open = mobileNav.classList.toggle("is-open");
+      burger.setAttribute("aria-expanded", String(open));
+      burger.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
+    });
+    $$("a", mobileNav).forEach(link => link.addEventListener("click", () => {
+      mobileNav.classList.remove("is-open");
+      burger.setAttribute("aria-expanded", "false");
+    }));
+
+    // Reveal on scroll
+    const revealItems = $$(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+      revealItems.forEach(item => observer.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add("is-visible"));
+    }
+
+    // Fleet filters
+    const filters = $$(".filter");
+    const cards = $$(".truck-card");
+    filters.forEach(button => {
+      button.addEventListener("click", () => {
+        filters.forEach(item => {
+          item.classList.toggle("is-active", item === button);
+          item.setAttribute("aria-selected", String(item === button));
+        });
+        const value = button.dataset.filter;
+        cards.forEach(card => {
+          card.hidden = value !== "all" && !card.dataset.cat.includes(value);
+        });
+      });
+    });
+
+    // FAQ accordion
+    $$(".faq-item").forEach(item => {
+      const question = $(".faq-item__q", item);
+      question.addEventListener("click", () => {
+        const open = item.classList.toggle("is-open");
+        question.setAttribute("aria-expanded", String(open));
+      });
+    });
+
+    // Calculator
+    const calcTruck = $("#calcTruck");
+    const calcDays = $("#calcDays");
+    const calcDaysOut = $("#calcDaysOut");
+    const calcDriver = $("#calcDriver");
+    const calcTotal = $("#calcTotal");
+    const calcBreakdown = $("#calcBreakdown");
+    const calcHint = $("#calcHint");
+    const calcSubmit = $("#calcSubmit");
+    const formatPrice = value => new Intl.NumberFormat("ru-RU").format(value) + " ₽";
+    const plural = (n, one, few, many) => {
+      const mod10 = n % 10, mod100 = n % 100;
+      if (mod10 === 1 && mod100 !== 11) return one;
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
+      return many;
+    };
+
+    function updateCalc() {
+      const [base, truckName] = calcTruck.value.split("|");
+      const days = Number(calcDays.value);
+      const driver = calcDriver.checked;
+      let total = Number(base) * days;
+      if (driver) total += 9000 * days;
+      let discount = 0;
+      if (days >= 7) {
+        discount = Math.round(total * 0.1);
+        total -= discount;
+      }
+      calcDaysOut.textContent = days + " " + plural(days, "сутки", "суток", "суток");
+      calcTotal.textContent = formatPrice(total);
+      calcBreakdown.textContent = days + " " + plural(days, "сутки", "суток", "суток") + " · " + (driver ? "с водителем" : "без водителя") + (discount ? " · скидка 10%" : "");
+      calcHint.textContent = days >= 7 ? "Скидка 10% уже учтена. Точную цену подтвердит менеджер." : "При аренде от 7 суток — скидка 10%.";
+      calcSubmit.dataset.summary = truckName + ", " + days + " " + plural(days, "сутки", "суток", "суток") + ", " + (driver ? "с водителем" : "без водителя") + " — ориентировочно " + formatPrice(total);
+      calcSubmit.dataset.truck = truckName;
+    }
+    [calcTruck, calcDays, calcDriver].forEach(el => el.addEventListener("input", updateCalc));
+    updateCalc();
+
+    // Phones / prefill booking
+    const bookingForm = $("#bookingForm");
+    const formCard = $("#formCard");
+    const truckSelect = $("#truck");
+    const commentField = $("#comment");
+    const statusBox = $("#formStatus");
+    const successBox = $("#formSuccess");
+    const submitBtn = $("#submitBtn");
+
+    function goToBooking(truck, comment) {
+      if (truck) {
+        const option = $$("option", truckSelect).find(item => item.value === truck || item.textContent.trim() === truck);
+        if (option) truckSelect.value = option.value;
+      }
+      if (comment) commentField.value = comment;
+      $("#booking").scrollIntoView({ behavior: "smooth", block: "start" });
+      formCard.animate(
+        [{ boxShadow: "0 0 0 0 rgba(255,197,61,0)" }, { boxShadow: "0 0 0 5px rgba(255,197,61,.35)" }, { boxShadow: "0 0 0 0 rgba(255,197,61,0)" }],
+        { duration: 1200, easing: "ease-out" }
+      );
+      setTimeout(() => $("#name").focus({ preventScroll: true }), 600);
+    }
+
+    $$("[data-book]").forEach(button => {
+      button.addEventListener("click", () => goToBooking(button.dataset.book, ""));
+    });
+
+    calcSubmit.addEventListener("click", () => {
+      goToBooking(calcSubmit.dataset.truck, calcSubmit.dataset.summary);
+    });
+
+    // Privacy modal
+    const privacyModal = $("#privacyModal");
+    function openPrivacy() {
+      privacyModal.classList.add("is-open");
+      privacyModal.setAttribute("aria-hidden", "false");
+      $(".modal__close", privacyModal).focus();
+    }
+    function closePrivacy() {
+      privacyModal.classList.remove("is-open");
+      privacyModal.setAttribute("aria-hidden", "true");
+    }
+    $$("[data-open-privacy]").forEach(link => link.addEventListener("click", event => {
+      event.preventDefault();
+      openPrivacy();
+    }));
+    $$("[data-close-modal]", privacyModal).forEach(el => el.addEventListener("click", closePrivacy));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && privacyModal.classList.contains("is-open")) closePrivacy();
+    });
+
+    // Form helpers
+    const phoneInput = $("#phone");
+    function maskPhone(value) {
+      let digits = value.replace(/\D/g, "");
+      if (digits.startsWith("8")) digits = "7" + digits.slice(1);
+      if (!digits.startsWith("7")) digits = "7" + digits;
+      digits = digits.slice(0, 11);
+      const parts = ["+7"];
+      if (digits.length > 1) parts.push(" (" + digits.slice(1, 4));
+      if (digits.length >= 4) parts.push(") " + digits.slice(4, 7));
+      if (digits.length >= 7) parts.push("-" + digits.slice(7, 9));
+      if (digits.length >= 9) parts.push("-" + digits.slice(9, 11));
+      return parts.join("");
+    }
+    phoneInput.addEventListener("input", () => {
+      const start = phoneInput.selectionStart;
+      phoneInput.value = maskPhone(phoneInput.value);
+      if (start === 1 && phoneInput.value.length > 2) phoneInput.setSelectionRange(phoneInput.value.length, phoneInput.value.length);
+    });
+    phoneInput.addEventListener("focus", () => {
+      if (!phoneInput.value) phoneInput.value = "+7 (";
+    });
+    phoneInput.addEventListener("blur", () => {
+      if (phoneInput.value.replace(/\D/g, "").length <= 1) phoneInput.value = "";
+    });
+
+    const emailInput = $("#email");
+    const consentInput = $("#consent");
+    const nameInput = $("#name");
+
+    function setError(field, error) {
+      const wrapper = field.closest(".field") || field.closest(".check");
+      if (wrapper) wrapper.classList.toggle("has-error", Boolean(error));
+      field.setAttribute("aria-invalid", error ? "true" : "false");
+    }
+
+    function validateForm() {
+      let valid = true;
+      if (nameInput.value.trim().length < 2) { setError(nameInput, true); valid = false; } else setError(nameInput, false);
+      const digits = phoneInput.value.replace(/\D/g, "");
+      if (digits.length !== 11) { setError(phoneInput, true); valid = false; } else setError(phoneInput, false);
+      const emailValid = !emailInput.value.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
+      if (!emailValid) { setError(emailInput, true); valid = false; } else setError(emailInput, false);
+      if (!consentInput.checked) { consentInput.setAttribute("aria-invalid", "true"); valid = false; } else consentInput.setAttribute("aria-invalid", "false");
+      return valid;
+    }
+
+    [nameInput, phoneInput, emailInput, consentInput].forEach(field => {
+      field.addEventListener("input", () => {
+        if (field === consentInput) return;
+        setError(field, false);
+      });
+      field.addEventListener("change", () => setError(field, false));
+    });
+
+    function saveRequest(data) {
+      const list = JSON.parse(localStorage.getItem(CONFIG.storageKey) || "[]");
+      list.unshift(data);
+      localStorage.setItem(CONFIG.storageKey, JSON.stringify(list));
+    }
+
+    bookingForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      statusBox.className = "form-status field--full";
+      statusBox.textContent = "";
+      if (!validateForm()) {
+        statusBox.classList.add("is-error");
+        statusBox.textContent = "Проверьте обязательные поля: имя, телефон и согласие на обработку данных.";
+        const firstInvalid = $('[aria-invalid="true"]', bookingForm);
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      const payload = {
+        id: "GR-" + Date.now().toString().slice(-6),
+        createdAt: new Date().toISOString(),
+        name: nameInput.value.trim(),
+        phone: phoneInput.value.trim(),
+        email: emailInput.value.trim(),
+        truck: truckSelect.value,
+        comment: commentField.value.trim()
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Отправляем…";
+
+      try {
+        if (CONFIG.formEndpoint) {
+          await fetch(CONFIG.formEndpoint, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+        } else {
+          await new Promise(resolve => setTimeout(resolve, 450));
+        }
+        saveRequest(payload);
+        bookingForm.style.display = "none";
+        successBox.classList.add("is-visible");
+        $("#successText").textContent = "Заявка " + payload.id + " принята. Диспетчер перезвонит в течение 15 минут. Демо-режим: запись сохранена в таблице заявок.";
+        successBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (CONFIG.formEndpoint) {
+          $("#successText").textContent = "Заявка " + payload.id + " отправлена. Диспетчер перезвонит в течение 15 минут.";
+        }
+      } catch (error) {
+        statusBox.classList.add("is-error");
+        statusBox.textContent = "Не удалось отправить заявку. Позвоните нам: +7 (495) 120-24-24.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Отправить заявку";
+      }
+    });
+
+    // Smooth anchor offset for fixed header
+    $$('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener("click", event => {
+        const id = anchor.getAttribute("href");
+        if (!id || id === "#" || id === "#privacy") return;
+        const target = document.querySelector(id);
+        if (!target) return;
+        event.preventDefault();
+        const top = target.getBoundingClientRect().top + window.scrollY - 76;
+        window.scrollTo({ top, behavior: "smooth" });
+        history.replaceState(null, "", id);
+      });
+    });
+
+    $("#year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

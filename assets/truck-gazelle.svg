@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" fill="none" role="img" aria-label="Газель 3 тонны">
+  <defs>
+    <linearGradient id="g-body" x1="40" y1="60" x2="460" y2="215" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#33475C"/>
+      <stop offset="1" stop-color="#172430"/>
+    </linearGradient>
+    <linearGradient id="g-glass" x1="330" y1="76" x2="440" y2="150" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A8E8FF"/>
+      <stop offset="1" stop-color="#3B88AE"/>
+    </linearGradient>
+    <linearGradient id="g-tyre" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#2A313A"/>
+      <stop offset="1" stop-color="#090C10"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="265" cy="224" rx="210" ry="13" fill="#000" opacity=".35"/>
+  <path d="M30 224h465" stroke="#FFC53D" stroke-opacity=".2" stroke-width="2" stroke-dasharray="10 14"/>
+  <rect x="42" y="86" width="340" height="106" rx="9" fill="url(#g-body)" stroke="#FFFFFF" stroke-opacity=".08"/>
+  <rect x="54" y="98" width="316" height="80" rx="5" stroke="#FFFFFF" stroke-opacity=".06"/>
+  <path d="M54 132h316" stroke="#FFC53D" stroke-opacity=".45" stroke-width="3" stroke-dasharray="18 14"/>
+  <text x="72" y="124" fill="#FFC53D" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="3">ГРУЗРЕНТ</text>
+  <text x="72" y="158" fill="#93A1B2" font-family="Arial, sans-serif" font-size="10" letter-spacing="1">ТЕНТ · ДО 3 ТОНН</text>
+  <path d="M382 192V104c0-9 7-16 16-16h34c9 0 17 5 21 13l20 38c3 6 5 13 5 20v33H382z" fill="url(#g-body)" stroke="#FFFFFF" stroke-opacity=".1"/>
+  <path d="M397 104h31c4 0 8 2 10 6l20 38h-61v-44z" fill="url(#g-glass)"/>
+  <path d="M382 152h96" stroke="#FFFFFF" stroke-opacity=".12"/>
+  <rect x="466" y="166" width="16" height="9" rx="3" fill="#FFF3C4"/>
+  <rect x="382" y="192" width="100" height="10" fill="#0C131B"/>
+  <circle cx="126" cy="198" r="31" fill="url(#g-tyre)"/>
+  <circle cx="126" cy="198" r="14" fill="#7C8794"/>
+  <circle cx="126" cy="198" r="5" fill="#27303B"/>
+  <circle cx="438" cy="198" r="31" fill="url(#g-tyre)"/>
+  <circle cx="438" cy="198" r="14" fill="#7C8794"/>
+  <circle cx="438" cy="198" r="5" fill="#27303B"/>
+</svg>

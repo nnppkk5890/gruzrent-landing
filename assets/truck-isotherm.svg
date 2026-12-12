@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" fill="none" role="img" aria-label="Грузовик-изотерм 5 тонн">
+  <defs>
+    <linearGradient id="i-body" x1="34" y1="60" x2="470" y2="215" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E7ECF2"/>
+      <stop offset=".55" stop-color="#B9C6D4"/>
+      <stop offset="1" stop-color="#8494A6"/>
+    </linearGradient>
+    <linearGradient id="i-glass" x1="360" y1="80" x2="450" y2="150" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A8E8FF"/>
+      <stop offset="1" stop-color="#3B88AE"/>
+    </linearGradient>
+    <linearGradient id="i-tyre" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#2A313A"/>
+      <stop offset="1" stop-color="#090C10"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="265" cy="226" rx="215" ry="13" fill="#000" opacity=".38"/>
+  <path d="M26 226h470" stroke="#FFC53D" stroke-opacity=".2" stroke-width="2" stroke-dasharray="10 14"/>
+  <rect x="34" y="76" width="352" height="120" rx="7" fill="url(#i-body)"/>
+  <rect x="34" y="76" width="352" height="120" rx="7" stroke="#FFFFFF" stroke-opacity=".35"/>
+  <path d="M34 112h352" stroke="#0C131B" stroke-opacity=".18" stroke-width="2"/>
+  <path d="M34 164h352" stroke="#0C131B" stroke-opacity=".18" stroke-width="2"/>
+  <rect x="52" y="90" width="80" height="10" rx="3" fill="#FFC53D"/>
+  <text x="52" y="135" fill="#1A2633" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2">ИЗОТЕРМ</text>
+  <text x="52" y="155" fill="#46566A" font-family="Arial, sans-serif" font-size="10" letter-spacing="1">+2…+8 °C · ДО 5 Т</text>
+  <rect x="238" y="48" width="74" height="34" rx="5" fill="#2A3A4B"/>
+  <path d="M248 58h54M248 66h54M248 74h54" stroke="#8EDBFF" stroke-opacity=".55" stroke-width="2"/>
+  <path d="M386 196V110c0-9 7-16 16-16h32c9 0 17 5 21 13l18 36c3 6 4 12 4 18v35H386z" fill="#26384A" stroke="#FFFFFF" stroke-opacity=".12"/>
+  <path d="M400 110h28c4 0 8 2 10 6l18 36h-56v-42z" fill="url(#i-glass)"/>
+  <path d="M386 160h91" stroke="#FFFFFF" stroke-opacity=".14"/>
+  <rect x="463" y="172" width="16" height="9" rx="3" fill="#FFF3C4"/>
+  <rect x="386" y="196" width="94" height="10" fill="#0C131B"/>
+  <circle cx="130" cy="200" r="32" fill="url(#i-tyre)"/>
+  <circle cx="130" cy="200" r="14" fill="#8A95A2"/>
+  <circle cx="130" cy="200" r="5" fill="#27303B"/>
+  <circle cx="428" cy="200" r="32" fill="url(#i-tyre)"/>
+  <circle cx="428" cy="200" r="14" fill="#8A95A2"/>
+  <circle cx="428" cy="200" r="5" fill="#27303B"/>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" fill="none" role="img" aria-label="КАМАЗ 20 тонн с гидробортом">
+  <defs>
+    <linearGradient id="k-body" x1="40" y1="70" x2="470" y2="220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3E4C3E"/>
+      <stop offset="1" stop-color="#1B241C"/>
+    </linearGradient>
+    <linearGradient id="k-glass" x1="358" y1="78" x2="452" y2="150" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A8E8FF"/>
+      <stop offset="1" stop-color="#3B88AE"/>
+    </linearGradient>
+    <linearGradient id="k-tyre" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#2A313A"/>
+      <stop offset="1" stop-color="#090C10"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="265" cy="228" rx="220" ry="14" fill="#000" opacity=".4"/>
+  <path d="M20 228h480" stroke="#FFC53D" stroke-opacity=".2" stroke-width="2" stroke-dasharray="10 14"/>
+  <rect x="28" y="82" width="364" height="112" rx="6" fill="url(#k-body)" stroke="#FFFFFF" stroke-opacity=".09"/>
+  <rect x="40" y="94" width="340" height="88" rx="4" stroke="#FFFFFF" stroke-opacity=".06"/>
+  <path d="M40 128h340" stroke="#FFC53D" stroke-opacity=".4" stroke-width="3" stroke-dasharray="20 14"/>
+  <text x="56" y="120" fill="#FFC53D" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="3">ГРУЗРЕНТ</text>
+  <text x="56" y="154" fill="#9AA8B8" font-family="Arial, sans-serif" font-size="10" letter-spacing="1">БОРТ · ГИДРОБОРТ · ДО 20 Т</text>
+  <path d="M390 194V100c0-9 7-16 16-16h30c10 0 19 6 23 15l14 32c2 5 3 11 3 16v47H390z" fill="#2C3B2E" stroke="#FFFFFF" stroke-opacity=".12"/>
+  <path d="M404 100h25c5 0 9 3 12 7l14 29h-51v-36z" fill="url(#k-glass)"/>
+  <path d="M390 156h86" stroke="#FFFFFF" stroke-opacity=".14"/>
+  <rect x="462" y="168" width="16" height="9" rx="3" fill="#FFF3C4"/>
+  <rect x="390" y="194" width="88" height="12" fill="#0C131B"/>
+  <circle cx="120" cy="202" r="33" fill="url(#k-tyre)"/>
+  <circle cx="120" cy="202" r="15" fill="#7F8A78"/>
+  <circle cx="120" cy="202" r="5" fill="#27303B"/>
+  <circle cx="226" cy="202" r="33" fill="url(#k-tyre)"/>
+  <circle cx="226" cy="202" r="15" fill="#7F8A78"/>
+  <circle cx="226" cy="202" r="5" fill="#27303B"/>
+  <circle cx="430" cy="202" r="33" fill="url(#k-tyre)"/>
+  <circle cx="430" cy="202" r="15" fill="#7F8A78"/>
+  <circle cx="430" cy="202" r="5" fill="#27303B"/>
+  <path d="M28 194h470" stroke="#FFC53D" stroke-opacity=".35" stroke-width="3"/>
+</svg>
